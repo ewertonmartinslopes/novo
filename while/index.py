@@ -97,11 +97,11 @@
 
 #Questão 7
 
-while True:
-    senha = input("digite a senha?")
+# while True:
+#     senha = input("digite a senha?")
 
-    if senha == "teste":
-        print("acesso liberado")
-        break
-    else:
-        print("senha incorreta")
+#     if senha == "teste":
+#         print("acesso liberado")
+#         break
+#     else:
+#         print("senha incorreta")
