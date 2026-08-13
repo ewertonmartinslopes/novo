@@ -28,8 +28,8 @@ function avaliarFuncionario(){
 
     document.getElementById("resultado").innerHTML = `
     <h2>Resultado </h2>
-    <p>Funcionário ${nome}</p>
-    <p>Nível: ${nivel}</p>
+    <p>Funcionário: ${nome}</p>
+    <p>Nível do funcionario: ${nivel}</p>
     <p>Salário: ${salario.toFixed(2)}</p>
     <p>Bônus: ${bonus.toFixed(2)}</p>
     <p>Pagamento: ${pagamento.toFixed(2)}</p>

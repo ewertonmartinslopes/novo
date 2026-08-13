@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classificação de Funcionários</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .campo {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Avaliar Funcionário</h2>
+    
+    <div class="campo">
+        <label for="nome">Nome do Funcionário:</label>
+        <input type="text" id="nome" placeholder="Ex: João Silva">
+    </div>
+    
+    <div class="campo">
+        <label for="experiencia">Anos de Experiência:</label>
+        <input type="number" id="experiencia" min="0" placeholder="Ex: 3">
+    </div>
+    
+    <div class="campo">
+        <label for="salario">Salário (R$):</label>
+        <input type="number" id="salario" step="0.01" min="0" placeholder="Ex: 2600.00">
+    </div>
+    
+    <button onclick="avaliarFuncionario()">Analisar</button>
+    
+    <div id="resultado"></div>
+</div>
+
+<script>
+function avaliarFuncionario() {
+    // Captura os valores dos inputs
+    const nome = document.getElementById('nome').value.trim();
+    const experiencia = parseFloat(document.getElementById('experiencia').value);
+    const salario = parseFloat(document.getElementById('salario').value);
+    const divResultado = document.getElementById('resultado');
+
+    // Validação básica simples
+    if (nome === "" || isNaN(experiencia) || isNaN(salario)) {
+        divResultado.style.display = "block";
+        divResultado.innerHTML = "<span style='color: red;'>Por favor, preencha todos os campos corretamente.</span>";
+        return;
+    }
+
+    // Classificação por anos de experiência
+    let nivel = "";
+    if (experiencia < 2) {
+        nivel = "Júnior";
+    } else if (experiencia <= 5) {
+        nivel = "Pleno";
+    } else {
+        nivel = "Sênior";
+    }
+
+    // Verificação do bónus baseado no salário
+    let textoBonus = "";
+    if (salario > 2500) {
+        textoBonus = "Recebe bónus de R$ 300";
+    } else {
+        textoBonus = "Sem bónus";
+    }
+
+    // Apresentar o resultado no ecrã
+    divResultado.style.display = "block";
+    divResultado.innerHTML = `
+        <strong>Resultado da Análise:</strong><br>
+        <strong>Funcionário:</strong> ${nome}<br>
+        <strong>Classificação:</strong> ${nivel}<br>
+        <strong>Situação do Bónus:</strong> ${textoBonus}
+    `;
+}
+</script>
+
+</body>
+</html>
